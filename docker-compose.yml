@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: driveguard-postgres
+    environment:
+      POSTGRES_DB: driveguard_ai_iot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-driveguard_dev_pw}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d driveguard_ai_iot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: driveguard-backend
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: postgresql+psycopg2://postgres:${POSTGRES_PASSWORD:-driveguard_dev_pw}@db:5432/driveguard_ai_iot
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev_only_replace_in_production_min_32_chars_key}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000,http://localhost:80
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      EVIDENCE_DIR: /app/backend/uploads/evidence
+    ports:
+      - "8000:8000"
+    volumes:
+      - evidence_data:/app/backend/uploads/evidence
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "cd /app/backend && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: driveguard-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  evidence_data:
