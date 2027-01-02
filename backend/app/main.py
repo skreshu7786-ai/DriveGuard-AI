@@ -1,8 +1,11 @@
 """FastAPI main application entrypoint for DriveGuard AI-IoT."""
 from __future__ import annotations
 
+<<<<<<< HEAD
 import asyncio
 
+=======
+>>>>>>> 37221cf23f71980bd0ec2da287826746cdbd4ef0
 import logging
 from contextlib import asynccontextmanager
 
@@ -30,7 +33,10 @@ from app.routers import (
     vehicles,
     ws,
 )
+<<<<<<< HEAD
 from app.routers import safety
+=======
+>>>>>>> 37221cf23f71980bd0ec2da287826746cdbd4ef0
 from app.seed import seed_database
 from app.websocket_manager import ws_manager
 
@@ -50,9 +56,13 @@ async def lifespan(_app: FastAPI):
     except Exception as exc:
         logger.error("Database initialization failed during startup: %s", exc)
         raise
+<<<<<<< HEAD
     escalation = asyncio.create_task(safety.escalation_loop())
     yield
     escalation.cancel()
+=======
+    yield
+>>>>>>> 37221cf23f71980bd0ec2da287826746cdbd4ef0
     logger.info("Shutting down %s", settings.app_name)
 
 
@@ -129,4 +139,7 @@ for r in (
     ws.router,
 ):
     app.include_router(r)
+<<<<<<< HEAD
 app.include_router(safety.router)
+=======
+>>>>>>> 37221cf23f71980bd0ec2da287826746cdbd4ef0
