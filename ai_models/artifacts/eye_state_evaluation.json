@@ -1,0 +1,50 @@
+{
+  "model_name": "eye_state_cnn",
+  "framework": "pytorch_cnn_bootstrap",
+  "artifact_path": "C:\\Users\\skres\\driveguard-ai-iot\\ai_models\\artifacts\\eye_state_cnn.pt",
+  "data_source": "synthetic_geometric_eyes_demo_only",
+  "is_synthetic_only": true,
+  "test_samples": 160,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "confusion_matrix": [
+    [
+      80,
+      0
+    ],
+    [
+      0,
+      80
+    ]
+  ],
+  "avg_inference_ms": 0.3432,
+  "classification_report": {
+    "closed": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 80.0
+    },
+    "open": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 80.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 160.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 160.0
+    }
+  },
+  "note": "SYNTHETIC DEMO ONLY: Trained and evaluated on procedurally generated geometric eye images to verify live CNN inference. NOT real-world accuracy. Retrain with TensorFlow/Keras on MRL Eye or CEW datasets before production deployment."
+}

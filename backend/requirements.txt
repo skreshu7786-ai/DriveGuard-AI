@@ -1,0 +1,30 @@
+# Core Backend Dependencies (tested with Python 3.11)
+fastapi>=0.115.0,<1.0
+uvicorn[standard]>=0.32.0,<1.0
+SQLAlchemy>=2.0.36,<3.0
+alembic>=1.14.0,<2.0
+psycopg2-binary>=2.9.10,<3.0
+pydantic>=2.10.0,<3.0
+pydantic-settings>=2.6.0,<3.0
+email-validator>=2.2.0
+python-dotenv>=1.0.1
+python-multipart>=0.0.19
+aiofiles>=24.1.0
+bcrypt>=4.2.1
+PyJWT>=2.10.0
+httpx>=0.28.0
+websockets>=13.0
+networkx>=3.4.0
+numpy>=1.26.0
+pillow>=11.0.0
+opencv-python>=4.10.0
+scikit-learn>=1.5.0
+mediapipe>=0.10.14
+
+# Optional / Recommended in an isolated venv for full ML & MQTT hardware stack
+# torch>=2.4.0
+# paho-mqtt>=2.1.0
+
+# Testing
+pytest>=8.3.0
+pytest-cov>=6.0.0

@@ -1,0 +1,50 @@
+{
+  "model_name": "accident_cnn",
+  "framework": "pytorch_cnn_bootstrap",
+  "artifact_path": "C:\\Users\\skres\\driveguard-ai-iot\\ai_models\\artifacts\\accident_cnn.pt",
+  "data_source": "synthetic_road_scenes_demo_only",
+  "is_synthetic_only": true,
+  "test_samples": 120,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "confusion_matrix": [
+    [
+      60,
+      0
+    ],
+    [
+      0,
+      60
+    ]
+  ],
+  "avg_inference_ms": 0.9,
+  "classification_report": {
+    "normal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "accident": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    }
+  },
+  "note": "SYNTHETIC DEMO ONLY: Trained on procedurally drawn proxy road scenes to verify CNN inference wiring. NOT real-world crash detection accuracy. Retrain on real CCD / CADP dashcam datasets before deployment."
+}
